@@ -1,0 +1,174 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family:
+    Inter,
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    Helvetica,
+    Arial,
+    sans-serif;
+  background: linear-gradient(180deg, #f5f7fb 0%, #eef1f7 100%);
+  color: #1a1a1a;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 2rem;
+}
+
+#app {
+  width: min(600px, 95%);
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
+  padding: 1.25rem 1.25rem 1.3rem;
+  border: 1px solid #eceff4;
+}
+
+h1 {
+  margin: 0 0 0.9rem;
+  font-size: 1.9rem;
+  letter-spacing: 0.02em;
+  font-weight: 700;
+  color: #111827;
+}
+
+#controls {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.55rem;
+  margin-bottom: 1rem;
+}
+
+input[type="text"] {
+  border: 1px solid #d7dbe4;
+  border-radius: 10px;
+  background: #fbfcff;
+  color: #111;
+  font-size: 0.95rem;
+  padding: 0.85rem 0.9rem;
+  width: 100%;
+  outline: none;
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+input[type="text"]:focus {
+  border-color: #7b8bff;
+  box-shadow: 0 0 0 3px rgba(123, 139, 255, 0.15);
+}
+
+#addButton {
+  border: 0;
+  border-radius: 10px;
+  background: #3749ff;
+  color: white;
+  font-weight: 600;
+  padding: 0.8rem 1.2rem;
+  cursor: pointer;
+  transition:
+    transform 0.13s ease,
+    background 0.13s ease;
+}
+
+#addButton:hover {
+  background: #1f34d4;
+  transform: translateY(-1px);
+}
+
+#tasks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+li {
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #fdfdff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.6rem 0.7rem;
+  font-size: 0.95rem;
+  color: #212121;
+}
+
+li .task-text {
+  flex: 1;
+  word-break: break-word;
+  margin-right: 0.5rem;
+}
+
+li.finished .task-text {
+  text-decoration: line-through;
+  color: #7b7b7b;
+}
+
+.task-actions {
+  display: flex;
+  gap: 0.35rem;
+}
+
+button.action {
+  border: 0;
+  border-radius: 8px;
+  background: #f4f5f9;
+  color: #333;
+  width: 2rem;
+  height: 2rem;
+  cursor: pointer;
+  font-size: 0.85rem;
+}
+
+button.action:hover {
+  background: #e9ebf4;
+}
+
+button.done {
+  background: #d1f7de;
+  color: #187f40;
+}
+button.important {
+  background: #3b82f6;
+  color: white;
+  font-weight: 700;
+  width: 2.3rem;
+}
+button.important:hover {
+  background: #2563eb;
+}
+button.remove {
+  background: #ffe1e1;
+  color: #a31e1e;
+}
+
+li.finished {
+  background: #f4f6fa;
+  border-color: #e6e9f2;
+}
+li.important {
+  background: #eaf1ff;
+  border-color: #bfd2ff;
+  box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.2) inset;
+}
+
+hr {
+  border: none;
+  border-top: 1px solid #edf0f5;
+  margin: 0.8rem 0;
+}
+
+.aboutcolor,
+#divabout {
+  display: none;
+}
