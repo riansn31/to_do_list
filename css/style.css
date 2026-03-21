@@ -13,8 +13,8 @@ body {
     Helvetica,
     Arial,
     sans-serif;
-  background: linear-gradient(180deg, #f5f7fb 0%, #eef1f7 100%);
-  color: #1a1a1a;
+  background: #000;
+  color: #fff;
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -23,11 +23,11 @@ body {
 
 #app {
   width: min(600px, 95%);
-  background: #fff;
+  background: #1a1a1a;
   border-radius: 16px;
   box-shadow: 0 10px 35px rgba(0, 0, 0, 0.08);
   padding: 1.25rem 1.25rem 1.3rem;
-  border: 1px solid #eceff4;
+  border: 1px solid #333;
 }
 
 h1 {
@@ -35,7 +35,7 @@ h1 {
   font-size: 1.9rem;
   letter-spacing: 0.02em;
   font-weight: 700;
-  color: #111827;
+  color: #fff;
 }
 
 #controls {
@@ -46,10 +46,10 @@ h1 {
 }
 
 input[type="text"] {
-  border: 1px solid #d7dbe4;
+  border: 1px solid #555;
   border-radius: 10px;
-  background: #fbfcff;
-  color: #111;
+  background: #2a2a2a;
+  color: #fff;
   font-size: 0.95rem;
   padding: 0.85rem 0.9rem;
   width: 100%;
@@ -91,16 +91,16 @@ input[type="text"]:focus {
 }
 
 li {
-  border: 1px solid #e5e7eb;
+  border: 1px solid #444;
   border-radius: 12px;
-  background: #fdfdff;
+  background: #2a2a2a;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 0.5rem;
   padding: 0.6rem 0.7rem;
   font-size: 0.95rem;
-  color: #212121;
+  color: #fff;
 }
 
 li .task-text {
@@ -111,7 +111,7 @@ li .task-text {
 
 li.finished .task-text {
   text-decoration: line-through;
-  color: #7b7b7b;
+  color: #aaa;
 }
 
 .task-actions {
@@ -122,8 +122,8 @@ li.finished .task-text {
 button.action {
   border: 0;
   border-radius: 8px;
-  background: #f4f5f9;
-  color: #333;
+  background: #444;
+  color: #fff;
   width: 2rem;
   height: 2rem;
   cursor: pointer;
@@ -153,18 +153,18 @@ button.remove {
 }
 
 li.finished {
-  background: #f4f6fa;
-  border-color: #e6e9f2;
+  background: #333;
+  border-color: #555;
 }
 li.important {
-  background: #eaf1ff;
-  border-color: #bfd2ff;
+  background: #1a1a1a;
+  border-color: #3b82f6;
   box-shadow: 0 0 0 1px rgba(59, 130, 246, 0.2) inset;
 }
 
 hr {
   border: none;
-  border-top: 1px solid #edf0f5;
+  border-top: 1px solid #444;
   margin: 0.8rem 0;
 }
 
