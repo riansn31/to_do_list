@@ -1,41 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-br" class="dark">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="css/style.css" />
-    <title>TO DO List</title>
+    <title>TO DO List Modern</title>
   </head>
   <body>
     <div id="app">
-      <h1>TO DO List</h1>
+      <div id="header">
+        <h1>TO DO List</h1>
+        <button id="themeToggle" onclick="toggleTheme()">🌙</button>
+      </div>
       <div id="controls">
-        <input type="text" id="input" placeholder="Enter task" />
-        <input type="button" id="addButton" value="Add" onclick="addTask()" />
+        <input type="text" id="input" placeholder="Nova tarefa..." />
+        <button id="addButton" onclick="addTask()">Adicionar</button>
       </div>
       <hr />
-      <ul id="tasks">
-        <li>
-          <span class="task-text">Create task list</span>
-          <div class="task-actions">
-            <button class="action done" onclick="markDone(this.closest('li'))">
-              ✓
-            </button>
-            <button
-              class="action important"
-              onclick="markImportant(this.closest('li'))"
-            >
-              !
-            </button>
-            <button
-              class="action remove"
-              onclick="removeTask(this.closest('li'))"
-            >
-              ✕
-            </button>
-          </div>
-        </li>
-      </ul>
+      <ul id="tasks"></ul>
     </div>
     <script src="js/script.js"></script>
   </body>

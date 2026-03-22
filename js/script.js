@@ -1,39 +1,48 @@
+function toggleTheme() {
+  const html = document.documentElement;
+  const button = document.getElementById("themeToggle");
+
+  html.classList.toggle("dark");
+
+  const isDark = html.classList.contains("dark");
+  button.textContent = isDark ? "☀️" : "🌙";
+  localStorage.setItem("theme", isDark ? "dark" : "light");
+}
+
 function addTask() {
-  var input = document.getElementById("input");
-  var newTask = input.value.trim();
-  if (newTask !== "") {
-    var item = document.createElement("li");
-    item.innerHTML =
-      '<span class="task-text"></span>' +
-      '<div class="task-actions">' +
-      '  <button class="action done" onclick="markDone(this.closest(\'li\'))">✓</button>' +
-      '  <button class="action important" onclick="markImportant(this.closest(\'li\'))">!</button>' +
-      '  <button class="action remove" onclick="removeTask(this.closest(\'li\'))">✕</button>' +
-      "</div>";
+  const input = document.getElementById("input");
+  const taskText = input.value.trim();
 
-    item.querySelector(".task-text").textContent = newTask;
-    document.getElementById("tasks").appendChild(item);
+  if (taskText === "") return;
 
-    input.value = "";
-    input.placeholder = "Add another task...";
-  }
+  const li = document.createElement("li");
+  li.innerHTML = `
+        <span class="task-text">${taskText}</span>
+        <div class="task-actions">
+            <button class="action done" onclick="markDone(this.closest('li'))">✓</button>
+            <button class="action important" onclick="markImportant(this.closest('li'))">!</button>
+            <button class="action remove" onclick="removeTask(this.closest('li'))">✕</button>
+        </div>
+    `;
+
+  document.getElementById("tasks").appendChild(li);
+  input.value = "";
 }
 
 function markDone(item) {
-  if (!item) return;
   item.classList.toggle("finished");
 }
 
 function markImportant(item) {
-  if (!item) return;
   item.classList.toggle("important");
 }
 
 function removeTask(item) {
-  if (!item) return;
   if (!item.classList.contains("finished")) {
-    alert("Mark the task done first before removing.");
+    alert("Complete a tarefa antes de excluir!");
     return;
   }
-  item.remove();
+  item.style.transform = "scale(0.9)";
+  item.style.opacity = "0";
+  setTimeout(() => item.remove(), 200);
 }
